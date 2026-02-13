@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's 💖</title>
+
+<style>
+body{
+  text-align:center;
+  background:linear-gradient(to bottom, #ff9ecf, #ffc0cb);
+  font-family:sans-serif;
+  padding:20px;
+}
+
+h1{
+  color:white;
+}
+
+canvas{
+  border-radius:20px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:red;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ขูดดูสิ มีอะไรซ่อนอยู่ 💕</h1>
+
+<button onclick="playMusic()">กดเปิดเพลง 🎵</button>
+<br><br>
+
+<audio id="music" src="your-music.mp3"></audio>
+
+<div style="position:relative; display:inline-block;">
+  <img src="your-image.jpg" width="300" height="300">
+  <canvas id="scratch" width="300" height="300"
+  style="position:absolute; left:0; top:0;"></canvas>
+</div>
+
+<p style="color:white; margin-top:20px;">
+รักเธอที่สุดเลยนะ ขอบคุณที่อยู่ด้วยกัน 💖
+</p>
+
+<script>
+let canvas = document.getElementById("scratch");
+let ctx = canvas.getContext("2d");
+
+ctx.fillStyle = "#999";
+ctx.fillRect(0,0,300,300);
+
+canvas.addEventListener("mousemove", function(e){
+  if(e.buttons===1){
+    ctx.globalCompositeOperation="destination-out";
+    ctx.beginPath();
+    ctx.arc(e.offsetX,e.offsetY,25,0,Math.PI*2);
+    ctx.fill();
+  }
+});
+
+canvas.addEventListener("touchmove", function(e){
+  e.preventDefault();
+  let rect = canvas.getBoundingClientRect();
+  let touch = e.touches[0];
+  let x = touch.clientX - rect.left;
+  let y = touch.clientY - rect.top;
+
+  ctx.globalCompositeOperation="destination-out";
+  ctx.beginPath();
+  ctx.arc(x,y,25,0,Math.PI*2);
+  ctx.fill();
+});
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
